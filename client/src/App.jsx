@@ -9,6 +9,7 @@ import ProductDetailsPage from "./pages/ProductDetailsPage";
 import CartPage from "./pages/CartPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import OrdersPage from "./pages/OrdersPage";
 import AdminPage from "./pages/AdminPage";
 import PlaceholderPage from "./pages/PlaceholderPage";
 
@@ -27,15 +28,7 @@ function App() {
                 <Route path="/cart" element={<CartPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
-                <Route
-                  path="/orders"
-                  element={
-                    <PlaceholderPage
-                      title="My Orders"
-                      description="Order placement and order history will be added in Phase 10."
-                    />
-                  }
-                />
+                <Route path="/orders" element={<OrdersPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route
                   path="*"
