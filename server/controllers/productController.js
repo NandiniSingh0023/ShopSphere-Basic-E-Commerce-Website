@@ -1,6 +1,16 @@
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
 
+const parseNonNegativeNumber = (value, fieldName) => {
+  const num = Number(value);
+  if (Number.isNaN(num) || num < 0) {
+    const err = new Error(`${fieldName} must be a valid non-negative number`);
+    err.statusCode = 400;
+    throw err;
+  }
+  return num;
+};
+
 // @desc    Get all products (with optional search and category filter)
 // @route   GET /api/products
 const getProducts = async (req, res, next) => {
@@ -55,18 +65,24 @@ const createProduct = async (req, res, next) => {
       throw new Error("Please fill in all required product fields");
     }
 
+    const parsedPrice = parseNonNegativeNumber(price, "Price");
+    const parsedStock =
+      stock !== undefined ? parseNonNegativeNumber(stock, "Stock") : 0;
+
     const product = await Product.create({
       name,
       description,
-      price: Number(price),
+      price: parsedPrice,
       image,
       category,
-      stock: stock !== undefined ? Number(stock) : 0,
+      stock: parsedStock,
     });
 
     res.status(201).json(product);
   } catch (error) {
-    if (error.name === "ValidationError") {
+    if (error.statusCode) {
+      res.status(error.statusCode);
+    } else if (error.name === "ValidationError") {
       res.status(400);
     }
     next(error);
@@ -87,10 +103,14 @@ const updateProduct = async (req, res, next) => {
 
     if (name !== undefined) updates.name = name;
     if (description !== undefined) updates.description = description;
-    if (price !== undefined) updates.price = Number(price);
+    if (price !== undefined) {
+      updates.price = parseNonNegativeNumber(price, "Price");
+    }
     if (image !== undefined) updates.image = image;
     if (category !== undefined) updates.category = category;
-    if (stock !== undefined) updates.stock = Number(stock);
+    if (stock !== undefined) {
+      updates.stock = parseNonNegativeNumber(stock, "Stock");
+    }
 
     const updatedProduct = await Product.findByIdAndUpdate(
       req.params.id,
@@ -105,7 +125,9 @@ const updateProduct = async (req, res, next) => {
 
     res.json(updatedProduct);
   } catch (error) {
-    if (error.name === "ValidationError") {
+    if (error.statusCode) {
+      res.status(error.statusCode);
+    } else if (error.name === "ValidationError") {
       res.status(400);
     }
     next(error);

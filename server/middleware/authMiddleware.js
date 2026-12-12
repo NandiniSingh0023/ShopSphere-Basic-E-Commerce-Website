@@ -24,7 +24,11 @@ const protect = async (req, res, next) => {
     next();
   } catch (error) {
     res.status(401);
-    next(new Error(error.message || "Not authorized, invalid token"));
+    const message =
+      error.name === "JsonWebTokenError" || error.name === "TokenExpiredError"
+        ? "Session expired or invalid token, please login again"
+        : error.message || "Not authorized, invalid token";
+    next(new Error(message));
   }
 };
 
@@ -52,7 +56,11 @@ const adminProtect = (req, res, next) => {
     if (!res.statusCode || res.statusCode === 200) {
       res.status(401);
     }
-    next(new Error(error.message || "Not authorized as admin"));
+    const message =
+      error.name === "JsonWebTokenError" || error.name === "TokenExpiredError"
+        ? "Admin session expired or invalid, please login again"
+        : error.message || "Not authorized as admin";
+    next(new Error(message));
   }
 };
 

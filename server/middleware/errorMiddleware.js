@@ -7,7 +7,13 @@ const notFound = (req, res, next) => {
 
 // Central error handler so every API error returns a clean JSON response
 const errorHandler = (err, req, res, next) => {
-  const statusCode = res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
+  let statusCode =
+    res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
+
+  if (err.name === "ValidationError" || err.name === "CastError") {
+    statusCode = 400;
+  }
+
   res.status(statusCode).json({
     message: err.message || "Internal Server Error",
   });
