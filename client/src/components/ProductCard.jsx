@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { handleImageError } from "../utils/imageFallback";
 import "./ProductCard.css";
 
 function ProductCard({ product }) {
@@ -7,6 +8,7 @@ function ProductCard({ product }) {
       <img
         src={product.image}
         alt={product.name}
+        onError={handleImageError}
         className="product-card-image"
       />
       <div className="product-card-body">

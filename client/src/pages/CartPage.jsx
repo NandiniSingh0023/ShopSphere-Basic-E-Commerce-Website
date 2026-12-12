@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { placeOrder } from "../services/orderService";
+import { handleImageError } from "../utils/imageFallback";
 import "./CartPage.css";
 
 function CartPage() {
@@ -94,6 +95,7 @@ function CartPage() {
               <img
                 src={item.image}
                 alt={item.name}
+                onError={handleImageError}
                 className="cart-item-image"
               />
 

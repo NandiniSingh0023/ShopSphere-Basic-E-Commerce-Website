@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { fetchProductById } from "../services/productService";
+import { handleImageError } from "../utils/imageFallback";
 import "./ProductDetailsPage.css";
 
 function ProductDetailsPage() {
@@ -92,6 +93,7 @@ function ProductDetailsPage() {
           <img
             src={product.image}
             alt={product.name}
+            onError={handleImageError}
             className="product-details-image"
           />
         </div>

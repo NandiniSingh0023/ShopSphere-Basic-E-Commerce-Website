@@ -7,6 +7,7 @@ import {
   updateProduct,
 } from "../services/productService";
 import { fetchAllOrders } from "../services/orderService";
+import { handleImageError } from "../utils/imageFallback";
 import "./AuthPages.css";
 import "./AdminPage.css";
 
@@ -456,6 +457,7 @@ function AdminPage() {
                       <img
                         src={product.image}
                         alt={product.name}
+                        onError={handleImageError}
                         className="admin-thumb"
                       />
                     </td>
