@@ -42,5 +42,6 @@ Target: **~50 meaningful commits** across 12 phases.
 | 36 | Phase 11 | Improve backend validation and add verification tests | Committed |
 | 37 | Phase 11 | Add broken-image fallback and logged-in auth route guards | Committed |
 | 38 | Phase 11 | Add root run scripts and Postman API testing guide | Committed |
+| 39 | Phase 12 | Write comprehensive README with local setup instructions | Committed |
 
 *(Remaining commits for Order History, Admin Orders Viewer, Testing/Fixes, and Final Documentation + Viva Prep will follow in Phases 10–12.)*
