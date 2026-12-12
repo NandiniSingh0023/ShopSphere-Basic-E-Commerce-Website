@@ -6,6 +6,7 @@ import {
   fetchProducts,
   updateProduct,
 } from "../services/productService";
+import { fetchAllOrders } from "../services/orderService";
 import "./AuthPages.css";
 import "./AdminPage.css";
 
@@ -40,6 +41,10 @@ function AdminPage() {
   const [productsLoading, setProductsLoading] = useState(false);
   const [productsError, setProductsError] = useState("");
 
+  const [orders, setOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+  const [ordersError, setOrdersError] = useState("");
+
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
   const [formError, setFormError] = useState("");
@@ -62,9 +67,26 @@ function AdminPage() {
     }
   };
 
+  const loadOrders = async (token) => {
+    try {
+      setOrdersLoading(true);
+      setOrdersError("");
+      const data = await fetchAllOrders(token);
+      setOrders(data);
+    } catch (err) {
+      setOrdersError(
+        err.response?.data?.message ||
+          "Could not load customer orders. Make sure the backend server is running."
+      );
+    } finally {
+      setOrdersLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (admin?.token) {
       loadProducts();
+      loadOrders(admin.token);
     }
   }, [admin]);
 
@@ -458,6 +480,78 @@ function AdminPage() {
                           Delete
                         </button>
                       </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* Customer Orders Table */}
+      <div className="admin-card">
+        <div className="admin-card-header">
+          <h2>Customer Orders ({orders.length})</h2>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => loadOrders(admin.token)}
+          >
+            Refresh
+          </button>
+        </div>
+
+        {ordersLoading && <div className="status-box">Loading orders...</div>}
+
+        {!ordersLoading && ordersError && (
+          <div className="error-box" role="alert">
+            {ordersError}
+          </div>
+        )}
+
+        {!ordersLoading && !ordersError && orders.length === 0 && (
+          <div className="status-box">No customer orders placed yet.</div>
+        )}
+
+        {!ordersLoading && !ordersError && orders.length > 0 && (
+          <div className="admin-table-wrapper">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((order) => (
+                  <tr key={order._id}>
+                    <td className="admin-order-id">{order._id}</td>
+                    <td>
+                      <div>{order.userId?.name || "Customer"}</div>
+                      <small className="admin-order-email">
+                        {order.userId?.email || ""}
+                      </small>
+                    </td>
+                    <td>
+                      {order.products
+                        .map((item) => `${item.name} × ${item.quantity}`)
+                        .join(", ")}
+                    </td>
+                    <td>&#8377;{order.totalAmount}</td>
+                    <td>
+                      {new Date(order.orderDate).toLocaleDateString("en-IN", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </td>
+                    <td>
+                      <span className="admin-order-status">{order.status}</span>
                     </td>
                   </tr>
                 ))}

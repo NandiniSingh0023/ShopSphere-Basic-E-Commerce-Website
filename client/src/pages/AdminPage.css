@@ -118,6 +118,25 @@
   background-color: #fecaca;
 }
 
+.admin-order-id {
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.admin-order-email {
+  color: var(--muted);
+}
+
+.admin-order-status {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
 @media (max-width: 640px) {
   .admin-form-grid {
     grid-template-columns: 1fr;

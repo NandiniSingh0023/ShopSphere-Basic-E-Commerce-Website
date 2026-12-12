@@ -38,5 +38,6 @@ Target: **~50 meaningful commits** across 12 phases.
 | 32 | Phase 10 | Add orderService API helpers | Committed |
 | 33 | Phase 10 | Wire Express server entry point and commit tracker | Committed |
 | 34 | Phase 10 | Build OrdersPage to display user order history | Committed |
+| 35 | Phase 10 | Display customer orders table in AdminPage | Committed |
 
 *(Remaining commits for Order History, Admin Orders Viewer, Testing/Fixes, and Final Documentation + Viva Prep will follow in Phases 10–12.)*
